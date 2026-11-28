@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALWAYSHAPPY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Codystar:wght@400&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #050505;
+      color: #e5e5e5;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-brand {
+      font-family: 'Codystar', cursive;
+      letter-spacing: 0.14em;
+    }
+
+    .font-nav {
+      font-family: 'Patrick Hand', cursive;
+      letter-spacing: 0.03em;
+    }
+
+    /* Post-it Dark Minimal Style */
+    .postit-note {
+      background-color: #141414;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        rgba(255, 255, 255, 0.035) 31px,
+        rgba(255, 255, 255, 0.035) 32px
+      );
+      border: 1px solid #262626;
+      box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.9), 0 0 1px 1px rgba(255, 255, 255, 0.03);
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+
+    .postit-note:hover {
+      transform: rotate(0deg) translateY(-3px);
+      border-color: #3a3a3a;
+    }
+
+    /* เทปใสติดกระดาษโน้ตด้านบน */
+    .postit-tape {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(2px);
+      border-left: 1px dashed rgba(255, 255, 255, 0.1);
+      border-right: 1px dashed rgba(255, 255, 255, 0.1);
+      transform: rotate(-1.2deg);
+    }
+
+    /* มุมพับเล็กๆ ด้านขวาล่าง */
+    .postit-fold {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, #1e1e1e 50%, #050505 50%);
+      border-top-left-radius: 4px;
+      box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.4);
+    }
+
+    /* เอฟเฟกต์เปลี่ยนหน้า */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-btn {
+      position: relative;
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+    }
+
+    .nav-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 10%;
+      width: 80%;
+      height: 1.5px;
+      background-color: #ffffff;
+      border-radius: 999px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#050505] text-[#e5e5e5] selection:bg-white/20 selection:text-white">
+
+  <!-- Top Navigation Bar (Slim & Centered Tabs) -->
+  <header class="w-full border-b border-white/[0.04] bg-[#050505]/90 backdrop-blur-md sticky top-0 z-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-8 h-12 sm:h-14 grid grid-cols-2 md:grid-cols-3 items-center">
+      
+      <!-- Left: Logo + ALWAYSHAPPY -->
+      <a href="#home" onclick="switchTab('home'); return false;" class="flex items-center gap-2.5 group focus:outline-none justify-self-start">
+        <img 
+          src="https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/refs/heads/main/Logo.png" 
+          alt="ALWAYSHAPPY Logo" 
+          class="w-7 h-7 sm:w-8 sm:h-8 object-contain transition-transform duration-300 group-hover:scale-105"
+        >
+        <span class="font-brand text-sm sm:text-base md:text-lg text-white font-normal tracking-[0.14em] uppercase">
+          ALWAYSHAPPY
+        </span>
+      </a>
+
+      <!-- Center: Tabs (Home, Setting, About) -->
+      <div class="flex items-center gap-5 sm:gap-8 justify-self-end md:justify-self-center">
+        <button 
+          id="tab-home" 
+          onclick="switchTab('home')" 
+          class="nav-btn active font-nav text-base sm:text-lg text-[#9a9a9a] cursor-pointer focus:outline-none">
+          Home
+        </button>
+        <button 
+          id="tab-setting" 
+          onclick="switchTab('setting')" 
+          class="nav-btn font-nav text-base sm:text-lg text-[#9a9a9a] cursor-pointer focus:outline-none">
+          Setting
+        </button>
+        <button 
+          id="tab-about" 
+          onclick="switchTab('about')" 
+          class="nav-btn font-nav text-base sm:text-lg text-[#9a9a9a] cursor-pointer focus:outline-none">
+          About
+        </button>
+      </div>
+
+      <!-- Right Spacer -->
+      <div class="hidden md:block"></div>
+
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-6 sm:px-10 py-10 flex flex-col">
+    
+    <!-- Home Page: Post-it Note -->
+    <section id="page-home" class="page-section active w-full my-auto">
+      <div class="flex items-center justify-center min-h-[68vh]">
+        
+        <!-- Post-it Container -->
+        <div class="relative w-full max-w-[360px] sm:max-w-[400px] postit-note rounded-sm px-7 pt-8 pb-10">
+          
+          <!-- เทปใสติดด้านบน -->
+          <div class="postit-tape absolute -top-3.5 left-1/2 -translate-x-1/2 w-24 h-7 pointer-events-none"></div>
+
+          <!-- Header: Profile Image + From E??? -->
+          <div class="flex items-center gap-3.5 pb-4 mb-5 border-b border-white/[0.08]">
+            <div class="relative shrink-0">
+              <img 
+                src="https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/refs/heads/main/E%3F%3F%3FPF.png" 
+                alt="E??? Profile" 
+                class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-white/15 bg-[#1f1f1f]"
+              >
+            </div>
+            <div>
+              <h2 class="font-nav text-xl sm:text-2xl text-white tracking-wide leading-none">
+                From E???
+              </h2>
+              <span class="font-brand text-[10px] text-[#666666] tracking-[0.18em] uppercase mt-1 block">
+                NOTE #01
+              </span>
+            </div>
+          </div>
+
+          <!-- Body Quote -->
+          <div class="font-nav text-[22px] sm:text-[24px] leading-[32px] text-[#ece7dc] tracking-wide">
+            <p class="mb-0">
+              "One day, you'll leave this world behind<br>
+              So live a life you will remember"
+            </p>
+          </div>
+
+          <!-- มุมกระดาษพับ -->
+          <div class="postit-fold"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Setting Page: SOON -->
+    <section id="page-setting" class="page-section w-full my-auto">
+      <div class="flex items-center justify-center min-h-[68vh]">
+        <span class="font-brand text-2xl sm:text-3xl text-[#666666] tracking-[0.28em] uppercase select-none animate-pulse">
+          SOON
+        </span>
+      </div>
+    </section>
+
+    <!-- About Page: SOON -->
+    <section id="page-about" class="page-section w-full my-auto">
+      <div class="flex items-center justify-center min-h-[68vh]">
+        <span class="font-brand text-2xl sm:text-3xl text-[#666666] tracking-[0.28em] uppercase select-none animate-pulse">
+          SOON
+        </span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function switchTab(tabName) {
+      const sections = document.querySelectorAll('.page-section');
+      sections.forEach(sec => sec.classList.remove('active'));
+
+      const buttons = document.querySelectorAll('.nav-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      const targetSection = document.getElementById('page-' + tabName);
+      const targetBtn = document.getElementById('tab-' + tabName);
+
+      if (targetSection) targetSection.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+
+      history.replaceState(null, '', '#' + tabName);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (['home', 'setting', 'about'].includes(hash)) {
+        switchTab(hash);
+      }
+    });
+  </script>
+</body>
+</html>
