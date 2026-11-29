@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ALWAYSHAPPY</title>
+  <title>ALWAYSHAPPY — PerfectSh0t</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Codystar:wght@400&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Codystar:wght@400&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
   <style>
     body {
       background-color: #050505;
@@ -25,6 +25,10 @@
     .font-nav {
       font-family: 'Patrick Hand', cursive;
       letter-spacing: 0.03em;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
     }
 
     /* Post-it Dark Minimal Style */
@@ -47,7 +51,6 @@
       border-color: #3a3a3a;
     }
 
-    /* เทปใสติดกระดาษโน้ตด้านบน */
     .postit-tape {
       background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(2px);
@@ -56,7 +59,6 @@
       transform: rotate(-1.2deg);
     }
 
-    /* มุมพับเล็กๆ ด้านขวาล่าง */
     .postit-fold {
       position: absolute;
       bottom: 0;
@@ -68,10 +70,24 @@
       box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.4);
     }
 
+    /* Setting Card Advanced Style */
+    .setting-card {
+      background: linear-gradient(180deg, #111111 0%, #0a0a0a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.85);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .setting-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.95), 0 0 25px rgba(255, 255, 255, 0.03);
+    }
+
     /* เอฟเฟกต์เปลี่ยนหน้า */
     .page-section {
       display: none;
-      animation: fadeIn 0.25s ease-out;
+      animation: fadeIn 0.28s ease-out;
     }
 
     .page-section.active {
@@ -81,7 +97,7 @@
     @keyframes fadeIn {
       from {
         opacity: 0;
-        transform: translateY(4px);
+        transform: translateY(6px);
       }
       to {
         opacity: 1;
@@ -111,14 +127,36 @@
       height: 1.5px;
       background-color: #ffffff;
       border-radius: 999px;
-      opacity: 0.7;
+      opacity: 0.75;
+    }
+
+    /* OS Toggle Pill */
+    .os-btn.active {
+      background-color: #ffffff;
+      color: #050505;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #222222;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3a3a3a;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#050505] text-[#e5e5e5] selection:bg-white/20 selection:text-white">
 
   <!-- Top Navigation Bar (Slim & Centered Tabs) -->
-  <header class="w-full border-b border-white/[0.04] bg-[#050505]/90 backdrop-blur-md sticky top-0 z-50">
+  <header class="w-full border-b border-white/[0.05] bg-[#050505]/90 backdrop-blur-md sticky top-0 z-40">
     <nav class="max-w-7xl mx-auto px-4 sm:px-8 h-12 sm:h-14 grid grid-cols-2 md:grid-cols-3 items-center">
       
       <!-- Left: Logo + ALWAYSHAPPY -->
@@ -162,9 +200,9 @@
   </header>
 
   <!-- Main Content Area -->
-  <main class="flex-1 w-full max-w-6xl mx-auto px-6 sm:px-10 py-10 flex flex-col">
+  <main class="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-10 py-8 sm:py-10 flex flex-col">
     
-    <!-- Home Page: Post-it Note -->
+    <!-- ================= HOME PAGE ================= -->
     <section id="page-home" class="page-section active w-full my-auto">
       <div class="flex items-center justify-center min-h-[68vh]">
         
@@ -208,16 +246,89 @@
       </div>
     </section>
 
-    <!-- Setting Page: SOON -->
-    <section id="page-setting" class="page-section w-full my-auto">
-      <div class="flex items-center justify-center min-h-[68vh]">
-        <span class="font-brand text-2xl sm:text-3xl text-[#666666] tracking-[0.28em] uppercase select-none animate-pulse">
-          SOON
+    <!-- ================= SETTING PAGE ================= -->
+    <section id="page-setting" class="page-section w-full">
+      
+      <!-- Header & OS Switcher -->
+      <div class="flex flex-col items-center text-center mb-8 sm:mb-10">
+        <span class="font-brand text-[11px] sm:text-xs text-[#666666] tracking-[0.25em] uppercase mb-2">
+          PERFECTSH0T CONFIG ARCHIVE
         </span>
+        <h1 class="font-nav text-3xl sm:text-4xl text-white tracking-wide mb-6">
+          Sensitivity &amp; DPI Presets
+        </h1>
+
+        <!-- Platform Toggle Bar (Android / iOS) + Search -->
+        <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full max-w-xl justify-center">
+          
+          <!-- Segmented OS Switch -->
+          <div class="inline-flex p-1 rounded-full bg-[#111111] border border-white/[0.08]">
+            <button 
+              id="btn-os-android" 
+              onclick="switchOS('android')" 
+              class="os-btn active flex items-center gap-2 px-5 py-1.5 rounded-full font-nav text-lg text-[#888888] transition-all duration-200 cursor-pointer focus:outline-none">
+              <!-- Android Icon -->
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
+              </svg>
+              <span>Android</span>
+              <span class="text-xs font-mono-tech opacity-60">(5)</span>
+            </button>
+
+            <button 
+              id="btn-os-ios" 
+              onclick="switchOS('ios')" 
+              class="os-btn flex items-center gap-2 px-5 py-1.5 rounded-full font-nav text-lg text-[#888888] hover:text-white transition-all duration-200 cursor-pointer focus:outline-none">
+              <!-- Apple Icon -->
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/>
+              </svg>
+              <span>iOS</span>
+            </button>
+          </div>
+
+          <!-- Search Input (เฉพาะตอนอยู่หน้า Android) -->
+          <div id="search-wrapper" class="relative w-full sm:w-56">
+            <input 
+              id="setting-search" 
+              type="text" 
+              oninput="filterSettings(this.value)"
+              placeholder="Search user..." 
+              class="w-full bg-[#111111] border border-white/[0.08] focus:border-white/30 rounded-full pl-9 pr-4 py-1.5 font-nav text-base text-white placeholder-[#555555] focus:outline-none transition-colors"
+            >
+            <svg class="w-4 h-4 text-[#555555] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+
+        </div>
       </div>
+
+      <!-- ANDROID SETTINGS GRID -->
+      <div id="os-panel-android" class="w-full">
+        <div id="android-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards will be rendered by JS -->
+        </div>
+        <div id="no-result-msg" class="hidden text-center py-16">
+          <p class="font-nav text-xl text-[#666666]">ไม่พบชื่อ User ที่ค้นหา...</p>
+        </div>
+      </div>
+
+      <!-- iOS SETTINGS PANEL (SOON) -->
+      <div id="os-panel-ios" class="hidden w-full">
+        <div class="flex flex-col items-center justify-center min-h-[42vh] border border-dashed border-white/[0.07] rounded-xl bg-[#0a0a0a]/60">
+          <span class="font-brand text-2xl sm:text-3xl text-[#666666] tracking-[0.28em] uppercase select-none animate-pulse mb-2">
+            SOON
+          </span>
+          <p class="font-nav text-lg text-[#555555]">
+            iOS Presets are coming soon...
+          </p>
+        </div>
+      </div>
+
     </section>
 
-    <!-- About Page: SOON -->
+    <!-- ================= ABOUT PAGE ================= -->
     <section id="page-about" class="page-section w-full my-auto">
       <div class="flex items-center justify-center min-h-[68vh]">
         <span class="font-brand text-2xl sm:text-3xl text-[#666666] tracking-[0.28em] uppercase select-none animate-pulse">
@@ -228,7 +339,225 @@
 
   </main>
 
+  <!-- Image Lightbox Modal (กดที่รูปเพื่อขยายเต็มจอ) -->
+  <div id="image-modal" onclick="closeModal(event)" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 opacity-0 transition-opacity duration-200">
+    <div class="relative max-w-4xl w-full bg-[#0e0e0e] border border-white/15 rounded-xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      
+      <!-- Modal Top Bar -->
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08] bg-[#121212]">
+        <div class="flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-white/70"></span>
+          <h3 id="modal-user" class="font-nav text-xl sm:text-2xl text-white leading-none">User</h3>
+          <span id="modal-dpi" class="font-mono-tech text-xs px-2.5 py-0.5 rounded bg-white/10 text-white border border-white/10">DPI: 0</span>
+        </div>
+        <button onclick="closeModal()" class="text-[#888888] hover:text-white p-1 rounded-lg transition-colors cursor-pointer focus:outline-none" title="Close (ESC)">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Full Image -->
+      <div class="p-3 sm:p-5 bg-[#070707] flex items-center justify-center max-h-[78vh] overflow-auto">
+        <img id="modal-img" src="" alt="Setting Preview" class="max-w-full max-h-[72vh] object-contain rounded-lg border border-white/10">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Copy Toast Notification -->
+  <div id="copy-toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="bg-[#161616] border border-white/20 text-white px-4 py-2.5 rounded-lg shadow-xl flex items-center gap-2.5">
+      <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+      </svg>
+      <span id="toast-text" class="font-mono-tech text-xs">Copied DPI!</span>
+    </div>
+  </div>
+
   <script>
+    // ข้อมูลตั้งค่า Android
+    const androidSettings = [
+      {
+        id: '01',
+        user: 'Protex Bet+',
+        image: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/refs/heads/main/Setting/Android/Protex%20bet%2B.jpeg',
+        dpi: '1660'
+      },
+      {
+        id: '02',
+        user: 'K2G',
+        image: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/refs/heads/main/Setting/Android/K2G-Old.jpeg',
+        dpi: '1440'
+      },
+      {
+        id: '03',
+        user: 'Ratex',
+        image: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/refs/heads/main/Setting/Android/Ratex%20PS.jpeg',
+        dpi: '700'
+      },
+      {
+        id: '04',
+        user: 'HP1',
+        image: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/refs/heads/main/Setting/Android/HP1.jpeg',
+        dpi: '900'
+      },
+      {
+        id: '05',
+        user: 'marshall',
+        image: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/refs/heads/main/Setting/Android/Marshall.jpeg',
+        dpi: '789'
+      }
+    ];
+
+    // เรนเดอร์การ์ด Android
+    function renderAndroidCards(list) {
+      const grid = document.getElementById('android-cards-grid');
+      const noResult = document.getElementById('no-result-msg');
+      
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        noResult.classList.remove('hidden');
+        return;
+      }
+
+      noResult.classList.add('hidden');
+      grid.innerHTML = list.map(item => `
+        <article class="setting-card rounded-xl overflow-hidden flex flex-col justify-between group">
+          
+          <!-- Top: User Header -->
+          <div class="px-5 py-3.5 border-b border-white/[0.06] flex items-center justify-between bg-[#131313]/80">
+            <div class="flex items-center gap-2.5">
+              <span class="font-brand text-[10px] text-[#555555] tracking-widest">#${item.id}</span>
+              <h2 class="font-nav text-2xl text-white tracking-wide leading-none">${item.user}</h2>
+            </div>
+            <span class="font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.05] text-[#888888] border border-white/[0.06]">
+              ANDROID
+            </span>
+          </div>
+
+          <!-- Middle: Setting Screenshot -->
+          <div 
+            onclick="openModal('${item.user.replace(/'/g, "\\'")}', '${item.image}', '${item.dpi}')" 
+            class="relative aspect-[16/10] w-full bg-[#070707] overflow-hidden cursor-zoom-in">
+            <img 
+              src="${item.image}" 
+              alt="${item.user} Setting" 
+              loading="lazy"
+              class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            >
+            <!-- Hover Overlay -->
+            <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/80 border border-white/20 text-white font-nav text-base backdrop-blur-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 8v6m-3-3h6m6 0a8 8 0 11-16 0 8 8 0 0116 0z"/>
+                </svg>
+                ขยายดูภาพตั้งค่า
+              </span>
+            </div>
+          </div>
+
+          <!-- Bottom: DPI Footer & Copy Button -->
+          <div class="px-5 py-3.5 border-t border-white/[0.06] bg-[#0c0c0c] flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="font-brand text-[11px] text-[#666666] tracking-[0.16em] uppercase">DPI</span>
+              <span class="font-mono-tech text-base sm:text-lg font-semibold text-white tracking-wider">
+                ${item.dpi}
+              </span>
+            </div>
+
+            <button 
+              onclick="copyDPI('${item.user.replace(/'/g, "\\'")}', '${item.dpi}')" 
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/[0.05] hover:bg-white hover:text-black text-[#b5b5b5] border border-white/10 font-mono-tech text-xs transition-all duration-200 cursor-pointer focus:outline-none">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              <span>Copy DPI</span>
+            </button>
+          </div>
+
+        </article>
+      `).join('');
+    }
+
+    // ค้นหา User
+    function filterSettings(query) {
+      const q = query.trim().toLowerCase();
+      const filtered = androidSettings.filter(item => 
+        item.user.toLowerCase().includes(q) || item.dpi.includes(q)
+      );
+      renderAndroidCards(filtered);
+    }
+
+    // สลับ OS (Android / iOS)
+    function switchOS(os) {
+      const btnAndroid = document.getElementById('btn-os-android');
+      const btnIos = document.getElementById('btn-os-ios');
+      const panelAndroid = document.getElementById('os-panel-android');
+      const panelIos = document.getElementById('os-panel-ios');
+      const searchWrapper = document.getElementById('search-wrapper');
+
+      if (os === 'android') {
+        btnAndroid.classList.add('active');
+        btnIos.classList.remove('active');
+        panelAndroid.classList.remove('hidden');
+        panelIos.classList.add('hidden');
+        searchWrapper.classList.remove('invisible', 'pointer-events-none');
+      } else {
+        btnIos.classList.add('active');
+        btnAndroid.classList.remove('active');
+        panelIos.classList.remove('hidden');
+        panelAndroid.classList.add('hidden');
+        searchWrapper.classList.add('invisible', 'pointer-events-none');
+      }
+    }
+
+    // Copy DPI & Show Toast
+    let toastTimer;
+    function copyDPI(user, dpi) {
+      navigator.clipboard.writeText(dpi).then(() => {
+        const toast = document.getElementById('copy-toast');
+        const toastText = document.getElementById('toast-text');
+        toastText.textContent = `Copied ${user} DPI: ${dpi}`;
+        
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2200);
+      });
+    }
+
+    // Lightbox Modal Functions
+    function openModal(user, imgSrc, dpi) {
+      const modal = document.getElementById('image-modal');
+      document.getElementById('modal-user').textContent = user;
+      document.getElementById('modal-dpi').textContent = `DPI: ${dpi}`;
+      document.getElementById('modal-img').src = imgSrc;
+
+      modal.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        modal.classList.remove('opacity-0');
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('image-modal');
+      modal.classList.add('opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        document.getElementById('modal-img').src = '';
+      }, 200);
+      document.body.style.overflow = '';
+    }
+
+    // ปิด Modal ด้วยปุ่ม ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // สลับหน้าหลัก (Home / Setting / About)
     function switchTab(tabName) {
       const sections = document.querySelectorAll('.page-section');
       sections.forEach(sec => sec.classList.remove('active'));
@@ -246,6 +575,8 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      renderAndroidCards(androidSettings);
+
       const hash = window.location.hash.replace('#', '');
       if (['home', 'setting', 'about'].includes(hash)) {
         switchTab(hash);
