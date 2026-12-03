@@ -84,6 +84,45 @@
       box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.95), 0 0 25px rgba(255, 255, 255, 0.03);
     }
 
+    /* แอนิเมชันโลโก้เอียง 20 องศา สลับ -20 องศา แบบสับทันที (ไม่สมูท) */
+    @keyframes snappyTilt {
+      0%, 49.9% {
+        transform: rotate(20deg);
+      }
+      50%, 100% {
+        transform: rotate(-20deg);
+      }
+    }
+
+    .logo-snap-tilt {
+      animation: snappyTilt 1.1s steps(1, end) infinite;
+      transform-origin: center center;
+    }
+
+    /* RUOK Showcase Card */
+    .ruok-showcase-card {
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.05) 0%, #0c0c0c 65%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.95);
+    }
+
+    /* ปุ่ม Download Advanced */
+    .btn-download {
+      background: #ffffff;
+      color: #050505;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-download:hover {
+      background: #f0f0f0;
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-download:active {
+      transform: translateY(0px);
+    }
+
     /* เอฟเฟกต์เปลี่ยนหน้า */
     .page-section {
       display: none;
@@ -130,6 +169,21 @@
       opacity: 0.75;
     }
 
+    /* RUOK Dropdown Menu */
+    .ruok-dropdown {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px) scale(0.97);
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s;
+    }
+
+    .ruok-menu-group:hover .ruok-dropdown,
+    .ruok-menu-group.open .ruok-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
     /* OS Toggle Pill */
     .os-btn.active {
       background-color: #ffffff;
@@ -171,20 +225,55 @@
         </span>
       </a>
 
-      <!-- Center: Tabs (Home, Setting, About) -->
-      <div class="flex items-center gap-5 sm:gap-8 justify-self-end md:justify-self-center">
+      <!-- Center: Tabs (Home, Setting, RUOK [Msi / BlueStack], About) -->
+      <div class="flex items-center gap-4 sm:gap-7 justify-self-end md:justify-self-center">
         <button 
           id="tab-home" 
           onclick="switchTab('home')" 
           class="nav-btn active font-nav text-base sm:text-lg text-[#9a9a9a] cursor-pointer focus:outline-none">
           Home
         </button>
+
         <button 
           id="tab-setting" 
           onclick="switchTab('setting')" 
           class="nav-btn font-nav text-base sm:text-lg text-[#9a9a9a] cursor-pointer focus:outline-none">
           Setting
         </button>
+
+        <!-- RUOK Tab with Sub-menu Dropdown -->
+        <div id="ruok-dropdown-wrapper" class="ruok-menu-group relative">
+          <button 
+            id="tab-ruok" 
+            onclick="toggleRuokMenu(event)" 
+            class="nav-btn font-nav text-base sm:text-lg text-[#9a9a9a] cursor-pointer focus:outline-none inline-flex items-center gap-1">
+            <span>RUOK</span>
+            <svg class="w-3.5 h-3.5 opacity-75 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+
+          <!-- Sub-tabs: Msi & BlueStack -->
+          <div class="ruok-dropdown absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-40 z-50">
+            <div class="bg-[#0e0e0e]/95 backdrop-blur-xl border border-white/15 rounded-xl p-1.5 shadow-2xl flex flex-col gap-1">
+              <button 
+                id="subtab-msi"
+                onclick="switchTab('ruok-msi')" 
+                class="w-full text-left px-3.5 py-2 rounded-lg font-nav text-base sm:text-lg text-[#b5b5b5] hover:text-white hover:bg-white/[0.08] transition-colors flex items-center justify-between cursor-pointer focus:outline-none">
+                <span>Msi</span>
+                <span class="font-mono-tech text-[10px] text-[#666666]">V26</span>
+              </button>
+              <button 
+                id="subtab-bluestack"
+                onclick="switchTab('ruok-bluestack')" 
+                class="w-full text-left px-3.5 py-2 rounded-lg font-nav text-base sm:text-lg text-[#b5b5b5] hover:text-white hover:bg-white/[0.08] transition-colors flex items-center justify-between cursor-pointer focus:outline-none">
+                <span>BlueStack</span>
+                <span class="font-mono-tech text-[10px] text-[#666666]">5.44</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <button 
           id="tab-about" 
           onclick="switchTab('about')" 
@@ -267,7 +356,6 @@
               id="btn-os-android" 
               onclick="switchOS('android')" 
               class="os-btn active flex items-center gap-2 px-5 py-1.5 rounded-full font-nav text-lg text-[#888888] transition-all duration-200 cursor-pointer focus:outline-none">
-              <!-- Android Icon -->
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
               </svg>
@@ -279,7 +367,6 @@
               id="btn-os-ios" 
               onclick="switchOS('ios')" 
               class="os-btn flex items-center gap-2 px-5 py-1.5 rounded-full font-nav text-lg text-[#888888] hover:text-white transition-all duration-200 cursor-pointer focus:outline-none">
-              <!-- Apple Icon -->
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/>
               </svg>
@@ -287,7 +374,7 @@
             </button>
           </div>
 
-          <!-- Search Input (เฉพาะตอนอยู่หน้า Android) -->
+          <!-- Search Input -->
           <div id="search-wrapper" class="relative w-full sm:w-56">
             <input 
               id="setting-search" 
@@ -307,7 +394,7 @@
       <!-- ANDROID SETTINGS GRID -->
       <div id="os-panel-android" class="w-full">
         <div id="android-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Cards will be rendered by JS -->
+          <!-- Cards rendered by JS -->
         </div>
         <div id="no-result-msg" class="hidden text-center py-16">
           <p class="font-nav text-xl text-[#666666]">ไม่พบชื่อ User ที่ค้นหา...</p>
@@ -328,6 +415,114 @@
 
     </section>
 
+    <!-- ================= RUOK -> MSI PAGE ================= -->
+    <section id="page-ruok-msi" class="page-section w-full my-auto">
+      <div class="flex items-center justify-center min-h-[70vh]">
+        <div class="ruok-showcase-card w-full max-w-2xl rounded-2xl p-6 sm:p-10 flex flex-col items-center text-center relative overflow-hidden">
+          
+          <!-- Snappy Tilting Logo (+20deg <-> -20deg) -->
+          <div class="mb-5 pt-2">
+            <img 
+              src="https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/refs/heads/main/Logo.png" 
+              alt="RUOK Logo" 
+              class="logo-snap-tilt w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.18)]"
+            >
+          </div>
+
+          <!-- Title -->
+          <span class="font-mono-tech text-[11px] text-[#666666] tracking-[0.25em] uppercase mb-1.5">
+            EMULATOR EDITION
+          </span>
+          <h1 class="font-brand text-2xl sm:text-3xl md:text-4xl text-white tracking-[0.14em] uppercase mb-6">
+            MSI RUOK V26
+          </h1>
+
+          <!-- Preview Image -->
+          <div 
+            onclick="openModal('MSI RUOK V26', 'https://i.ibb.co/99VTnrrw/MSI-v26.png', 'EMULATOR')" 
+            class="w-full rounded-xl overflow-hidden border border-white/10 bg-[#060606] mb-7 group cursor-zoom-in relative shadow-2xl">
+            <img 
+              src="https://i.ibb.co/99VTnrrw/MSI-v26.png" 
+              alt="MSI RUOK V26 Preview" 
+              class="w-full max-h-[380px] object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+            >
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+              <span class="px-3.5 py-1.5 rounded-full bg-black/80 border border-white/20 text-white font-nav text-base backdrop-blur-sm">
+                คลิกเพื่อขยายรูปภาพ
+              </span>
+            </div>
+          </div>
+
+          <!-- Download Button -->
+          <a 
+            href="https://drive.google.com/file/d/1iKvaIIu5HxMKG3lxJ0Qsitv3iXGq8XKv/view" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="btn-download inline-flex items-center justify-center gap-3 px-8 py-3 rounded-full font-nav text-xl sm:text-2xl tracking-wide cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+            </svg>
+            <span>Download</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RUOK -> BLUESTACK PAGE ================= -->
+    <section id="page-ruok-bluestack" class="page-section w-full my-auto">
+      <div class="flex items-center justify-center min-h-[70vh]">
+        <div class="ruok-showcase-card w-full max-w-2xl rounded-2xl p-6 sm:p-10 flex flex-col items-center text-center relative overflow-hidden">
+          
+          <!-- Snappy Tilting Logo (+20deg <-> -20deg) -->
+          <div class="mb-5 pt-2">
+            <img 
+              src="https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/refs/heads/main/Logo.png" 
+              alt="RUOK Logo" 
+              class="logo-snap-tilt w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.18)]"
+            >
+          </div>
+
+          <!-- Title -->
+          <span class="font-mono-tech text-[11px] text-[#666666] tracking-[0.25em] uppercase mb-1.5">
+            EMULATOR EDITION
+          </span>
+          <h1 class="font-brand text-2xl sm:text-3xl md:text-4xl text-white tracking-[0.14em] uppercase mb-6">
+            BST 5.44 RUOKx2025
+          </h1>
+
+          <!-- Preview Image -->
+          <div 
+            onclick="openModal('BST 5.44 RUOKx2025', 'https://i.ibb.co/VpTKTL38/88447269b3467c2fba7cfb888048a4423ac07a5ef002baef0e13c72acd61ecfb.webp', 'EMULATOR')" 
+            class="w-full rounded-xl overflow-hidden border border-white/10 bg-[#060606] mb-7 group cursor-zoom-in relative shadow-2xl">
+            <img 
+              src="https://i.ibb.co/VpTKTL38/88447269b3467c2fba7cfb888048a4423ac07a5ef002baef0e13c72acd61ecfb.webp" 
+              alt="BST 5.44 RUOKx2025 Preview" 
+              class="w-full max-h-[380px] object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+            >
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+              <span class="px-3.5 py-1.5 rounded-full bg-black/80 border border-white/20 text-white font-nav text-base backdrop-blur-sm">
+                คลิกเพื่อขยายรูปภาพ
+              </span>
+            </div>
+          </div>
+
+          <!-- Download Button -->
+          <a 
+            href="https://drive.google.com/file/d/1LK8rABroWfFGX5o6lQkboX0k_7ED241U/view" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="btn-download inline-flex items-center justify-center gap-3 px-8 py-3 rounded-full font-nav text-xl sm:text-2xl tracking-wide cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+            </svg>
+            <span>Download</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
     <!-- ================= ABOUT PAGE ================= -->
     <section id="page-about" class="page-section w-full my-auto">
       <div class="flex items-center justify-center min-h-[68vh]">
@@ -339,7 +534,7 @@
 
   </main>
 
-  <!-- Image Lightbox Modal (กดที่รูปเพื่อขยายเต็มจอ) -->
+  <!-- Image Lightbox Modal -->
   <div id="image-modal" onclick="closeModal(event)" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 opacity-0 transition-opacity duration-200">
     <div class="relative max-w-4xl w-full bg-[#0e0e0e] border border-white/15 rounded-xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
       
@@ -359,7 +554,7 @@
 
       <!-- Full Image -->
       <div class="p-3 sm:p-5 bg-[#070707] flex items-center justify-center max-h-[78vh] overflow-auto">
-        <img id="modal-img" src="" alt="Setting Preview" class="max-w-full max-h-[72vh] object-contain rounded-lg border border-white/10">
+        <img id="modal-img" src="" alt="Preview" class="max-w-full max-h-[72vh] object-contain rounded-lg border border-white/10">
       </div>
 
     </div>
@@ -512,6 +707,18 @@
       }
     }
 
+    // เปิด-ปิด Dropdown ของเมนู RUOK (สำหรับมือถือหรือการคลิก)
+    function toggleRuokMenu(e) {
+      e.stopPropagation();
+      const wrapper = document.getElementById('ruok-dropdown-wrapper');
+      wrapper.classList.toggle('open');
+    }
+
+    document.addEventListener('click', () => {
+      const wrapper = document.getElementById('ruok-dropdown-wrapper');
+      if (wrapper) wrapper.classList.remove('open');
+    });
+
     // Copy DPI & Show Toast
     let toastTimer;
     function copyDPI(user, dpi) {
@@ -529,10 +736,10 @@
     }
 
     // Lightbox Modal Functions
-    function openModal(user, imgSrc, dpi) {
+    function openModal(user, imgSrc, badgeText) {
       const modal = document.getElementById('image-modal');
       document.getElementById('modal-user').textContent = user;
-      document.getElementById('modal-dpi').textContent = `DPI: ${dpi}`;
+      document.getElementById('modal-dpi').textContent = badgeText === 'EMULATOR' ? 'EMULATOR' : `DPI: ${badgeText}`;
       document.getElementById('modal-img').src = imgSrc;
 
       modal.classList.remove('hidden');
@@ -552,12 +759,11 @@
       document.body.style.overflow = '';
     }
 
-    // ปิด Modal ด้วยปุ่ม ESC
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeModal();
     });
 
-    // สลับหน้าหลัก (Home / Setting / About)
+    // สลับหน้าหลัก (Home / Setting / RUOK Subtabs / About)
     function switchTab(tabName) {
       const sections = document.querySelectorAll('.page-section');
       sections.forEach(sec => sec.classList.remove('active'));
@@ -565,11 +771,25 @@
       const buttons = document.querySelectorAll('.nav-btn');
       buttons.forEach(btn => btn.classList.remove('active'));
 
-      const targetSection = document.getElementById('page-' + tabName);
-      const targetBtn = document.getElementById('tab-' + tabName);
+      // รีเซ็ตสถานะไฮไลต์ของ subtab
+      document.getElementById('subtab-msi').classList.remove('bg-white/10', 'text-white');
+      document.getElementById('subtab-bluestack').classList.remove('bg-white/10', 'text-white');
 
+      const targetSection = document.getElementById('page-' + tabName);
       if (targetSection) targetSection.classList.add('active');
-      if (targetBtn) targetBtn.classList.add('active');
+
+      if (tabName === 'ruok-msi' || tabName === 'ruok-bluestack') {
+        document.getElementById('tab-ruok').classList.add('active');
+        const subId = tabName === 'ruok-msi' ? 'subtab-msi' : 'subtab-bluestack';
+        document.getElementById(subId).classList.add('bg-white/10', 'text-white');
+      } else {
+        const targetBtn = document.getElementById('tab-' + tabName);
+        if (targetBtn) targetBtn.classList.add('active');
+      }
+
+      // ปิด dropdown หลังเลือก
+      const wrapper = document.getElementById('ruok-dropdown-wrapper');
+      if (wrapper) wrapper.classList.remove('open');
 
       history.replaceState(null, '', '#' + tabName);
     }
@@ -578,7 +798,7 @@
       renderAndroidCards(androidSettings);
 
       const hash = window.location.hash.replace('#', '');
-      if (['home', 'setting', 'about'].includes(hash)) {
+      if (['home', 'setting', 'ruok-msi', 'ruok-bluestack', 'about'].includes(hash)) {
         switchTab(hash);
       }
     });
