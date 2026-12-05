@@ -191,6 +191,58 @@
       box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
     }
 
+    /* Equalizer Bars Animation */
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+
+    .eq-bar {
+      width: 2px;
+      height: 3px;
+      background-color: #ffffff;
+      border-radius: 99px;
+      transition: height 0.2s ease;
+    }
+
+    .is-playing .eq-bar:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite; }
+    .is-playing .eq-bar:nth-child(2) { animation: eqBounce 0.45s ease-in-out infinite 0.15s; }
+    .is-playing .eq-bar:nth-child(3) { animation: eqBounce 0.75s ease-in-out infinite 0.3s; }
+
+    /* Custom Range Slider สำหรับ Seek Bar */
+    input[type="range"].music-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.12);
+      height: 3px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    input[type="range"].music-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffffff;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].music-slider:hover::-webkit-slider-thumb {
+      transform: scale(1.3);
+    }
+
+    input[type="range"].music-slider::-moz-range-thumb {
+      width: 9px;
+      height: 9px;
+      border: none;
+      border-radius: 50%;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
@@ -207,7 +259,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#050505] text-[#e5e5e5] selection:bg-white/20 selection:text-white">
+<body class="min-h-screen flex flex-col bg-[#050505] text-[#e5e5e5] selection:bg-white/20 selection:text-white pb-24 sm:pb-16">
 
   <!-- Top Navigation Bar (Slim & Centered Tabs) -->
   <header class="w-full border-b border-white/[0.05] bg-[#050505]/90 backdrop-blur-md sticky top-0 z-40">
@@ -293,7 +345,7 @@
     
     <!-- ================= HOME PAGE ================= -->
     <section id="page-home" class="page-section active w-full my-auto">
-      <div class="flex items-center justify-center min-h-[68vh]">
+      <div class="flex items-center justify-center min-h-[66vh]">
         
         <!-- Post-it Container -->
         <div class="relative w-full max-w-[360px] sm:max-w-[400px] postit-note rounded-sm px-7 pt-8 pb-10">
@@ -417,7 +469,7 @@
 
     <!-- ================= RUOK -> MSI PAGE ================= -->
     <section id="page-ruok-msi" class="page-section w-full my-auto">
-      <div class="flex items-center justify-center min-h-[70vh]">
+      <div class="flex items-center justify-center min-h-[68vh]">
         <div class="ruok-showcase-card w-full max-w-2xl rounded-2xl p-6 sm:p-10 flex flex-col items-center text-center relative overflow-hidden">
           
           <!-- Snappy Tilting Logo (+20deg <-> -20deg) -->
@@ -471,7 +523,7 @@
 
     <!-- ================= RUOK -> BLUESTACK PAGE ================= -->
     <section id="page-ruok-bluestack" class="page-section w-full my-auto">
-      <div class="flex items-center justify-center min-h-[70vh]">
+      <div class="flex items-center justify-center min-h-[68vh]">
         <div class="ruok-showcase-card w-full max-w-2xl rounded-2xl p-6 sm:p-10 flex flex-col items-center text-center relative overflow-hidden">
           
           <!-- Snappy Tilting Logo (+20deg <-> -20deg) -->
@@ -534,6 +586,94 @@
 
   </main>
 
+  <!-- ================= MINI MUSIC PLAYER (BOTTOM RIGHT) ================= -->
+  <div id="music-player-widget" class="fixed bottom-4 right-4 z-40 w-[265px] sm:w-[285px] bg-[#0d0d0d]/95 backdrop-blur-xl border border-white/[0.12] rounded-2xl p-3 shadow-[0_15px_40px_rgba(0,0,0,0.9)] transition-all duration-300 hover:border-white/25">
+    
+    <!-- Top Row: Equalizer + Track Title & Artist + Controls -->
+    <div class="flex items-center justify-between gap-2.5">
+      
+      <!-- Left: Equalizer Icon + Song Info -->
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <!-- Equalizer Indicator -->
+        <div id="eq-indicator" class="w-8 h-8 rounded-xl bg-white/[0.05] border border-white/[0.08] flex items-end justify-center gap-[2.5px] pb-2.5 shrink-0">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+
+        <!-- Title & Artist -->
+        <div class="min-w-0 flex-1">
+          <p id="track-title" class="font-nav text-base sm:text-[17px] text-white leading-tight truncate">
+            THE NIGHTS
+          </p>
+          <p id="track-artist" class="font-mono-tech text-[10px] text-[#777777] tracking-wider uppercase truncate mt-0.5">
+            AVICII
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Prev / Play-Pause / Next -->
+      <div class="flex items-center gap-1 shrink-0">
+        <!-- Prev Button -->
+        <button 
+          id="btn-prev-track" 
+          onclick="prevTrack()" 
+          title="Previous"
+          class="p-1.5 rounded-lg text-[#888888] hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer focus:outline-none">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+          </svg>
+        </button>
+
+        <!-- Play / Pause Button -->
+        <button 
+          id="btn-play-pause" 
+          onclick="togglePlayPause()" 
+          title="Play / Pause"
+          class="w-8 h-8 rounded-full bg-white text-black hover:bg-neutral-200 flex items-center justify-center transition-transform active:scale-95 cursor-pointer focus:outline-none shadow-md">
+          <!-- Play Icon -->
+          <svg id="icon-play" class="w-3.5 h-3.5 fill-current ml-0.5" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <!-- Pause Icon -->
+          <svg id="icon-pause" class="w-3.5 h-3.5 fill-current hidden" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+
+        <!-- Next Button -->
+        <button 
+          id="btn-next-track" 
+          onclick="nextTrack()" 
+          title="Next"
+          class="p-1.5 rounded-lg text-[#888888] hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer focus:outline-none">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Seek Slider & Time -->
+    <div class="mt-2.5 flex items-center gap-2">
+      <span id="time-current" class="font-mono-tech text-[9px] text-[#666666] w-7 text-right tabular-nums">0:00</span>
+      <input 
+        id="seek-slider" 
+        type="range" 
+        min="0" 
+        max="100" 
+        value="0" 
+        step="0.1"
+        class="music-slider flex-1"
+      >
+      <span id="time-duration" class="font-mono-tech text-[9px] text-[#666666] w-7 tabular-nums">0:00</span>
+    </div>
+
+  </div>
+
+  <!-- Hidden HTML5 Audio Element -->
+  <audio id="bg-audio" preload="metadata"></audio>
+
   <!-- Image Lightbox Modal -->
   <div id="image-modal" onclick="closeModal(event)" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 opacity-0 transition-opacity duration-200">
     <div class="relative max-w-4xl w-full bg-[#0e0e0e] border border-white/15 rounded-xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
@@ -561,7 +701,7 @@
   </div>
 
   <!-- Copy Toast Notification -->
-  <div id="copy-toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+  <div id="copy-toast" class="fixed bottom-24 sm:bottom-6 left-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
     <div class="bg-[#161616] border border-white/20 text-white px-4 py-2.5 rounded-lg shadow-xl flex items-center gap-2.5">
       <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
@@ -571,7 +711,9 @@
   </div>
 
   <script>
-    // ข้อมูลตั้งค่า Android
+    // ==========================================
+    // 1. SETTING DATA & RENDERING
+    // ==========================================
     const androidSettings = [
       {
         id: '01',
@@ -605,7 +747,6 @@
       }
     ];
 
-    // เรนเดอร์การ์ด Android
     function renderAndroidCards(list) {
       const grid = document.getElementById('android-cards-grid');
       const noResult = document.getElementById('no-result-msg');
@@ -619,8 +760,6 @@
       noResult.classList.add('hidden');
       grid.innerHTML = list.map(item => `
         <article class="setting-card rounded-xl overflow-hidden flex flex-col justify-between group">
-          
-          <!-- Top: User Header -->
           <div class="px-5 py-3.5 border-b border-white/[0.06] flex items-center justify-between bg-[#131313]/80">
             <div class="flex items-center gap-2.5">
               <span class="font-brand text-[10px] text-[#555555] tracking-widest">#${item.id}</span>
@@ -631,7 +770,6 @@
             </span>
           </div>
 
-          <!-- Middle: Setting Screenshot -->
           <div 
             onclick="openModal('${item.user.replace(/'/g, "\\'")}', '${item.image}', '${item.dpi}')" 
             class="relative aspect-[16/10] w-full bg-[#070707] overflow-hidden cursor-zoom-in">
@@ -641,7 +779,6 @@
               loading="lazy"
               class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
             >
-            <!-- Hover Overlay -->
             <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
               <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/80 border border-white/20 text-white font-nav text-base backdrop-blur-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -652,7 +789,6 @@
             </div>
           </div>
 
-          <!-- Bottom: DPI Footer & Copy Button -->
           <div class="px-5 py-3.5 border-t border-white/[0.06] bg-[#0c0c0c] flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="font-brand text-[11px] text-[#666666] tracking-[0.16em] uppercase">DPI</span>
@@ -670,12 +806,10 @@
               <span>Copy DPI</span>
             </button>
           </div>
-
         </article>
       `).join('');
     }
 
-    // ค้นหา User
     function filterSettings(query) {
       const q = query.trim().toLowerCase();
       const filtered = androidSettings.filter(item => 
@@ -684,7 +818,6 @@
       renderAndroidCards(filtered);
     }
 
-    // สลับ OS (Android / iOS)
     function switchOS(os) {
       const btnAndroid = document.getElementById('btn-os-android');
       const btnIos = document.getElementById('btn-os-ios');
@@ -707,7 +840,267 @@
       }
     }
 
-    // เปิด-ปิด Dropdown ของเมนู RUOK (สำหรับมือถือหรือการคลิก)
+    // ==========================================
+    // 2. MUSIC PLAYER & CROSS-FADE ENGINE
+    // ==========================================
+    const playlists = {
+      default: [
+        {
+          title: 'THE NIGHTS',
+          artist: 'AVICII',
+          src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/AVICII%20-%20THE%20NIGHTS%20REMIX%20-%20Renascero.mp3'
+        }
+      ],
+      ruok: [
+        {
+          title: 'Mood',
+          artist: '24kGoldn',
+          src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/24kGoldn%20-%20Mood%20(Official%20Video)%20ft.%20iann%20dior%20-%2024KGoldnVEVO.mp3'
+        },
+        {
+          title: 'So Long',
+          artist: 'Killval',
+          src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/Killval%20-%20So%20Long%20(Official%20Music%20Video)%20-%20KILLVAL.mp3'
+        },
+        {
+          title: 'Spotlight',
+          artist: 'Tavenchi',
+          src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/Tavenchi%20-%20Spotlight%20-%20Tavenchi.mp3'
+        },
+        {
+          title: 'Leave Me Alone',
+          artist: 'Thekidszn',
+          src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/Thekidszn%20-%20Leave%20Me%20Alone%20(Lyrics)%20-%20SauceOnly.mp3'
+        }
+      ]
+    };
+
+    const audioEl = document.getElementById('bg-audio');
+    const seekSlider = document.getElementById('seek-slider');
+    const timeCurrentEl = document.getElementById('time-current');
+    const timeDurationEl = document.getElementById('time-duration');
+    const trackTitleEl = document.getElementById('track-title');
+    const trackArtistEl = document.getElementById('track-artist');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const eqIndicator = document.getElementById('eq-indicator');
+
+    let currentGroup = 'default';
+    let currentTrackIndex = 0;
+    let isSeeking = false;
+    let fadeInterval = null;
+    let userHasInteracted = false;
+    const TARGET_VOLUME = 0.75; // ระดับเสียงปกติ
+
+    function formatTime(sec) {
+      if (isNaN(sec) || !isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updatePlayerUIState(playing) {
+      if (playing) {
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+        eqIndicator.classList.add('is-playing');
+      } else {
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+        eqIndicator.classList.remove('is-playing');
+      }
+    }
+
+    function updateSkipButtonsStyle() {
+      const list = playlists[currentGroup];
+      const prevBtn = document.getElementById('btn-prev-track');
+      const nextBtn = document.getElementById('btn-next-track');
+      if (list.length <= 1) {
+        prevBtn.classList.add('opacity-30');
+        nextBtn.classList.add('opacity-30');
+      } else {
+        prevBtn.classList.remove('opacity-30');
+        nextBtn.classList.remove('opacity-30');
+      }
+    }
+
+    // ฟังก์ชันค่อยๆ เฟดเสียงขึ้นหรือลงแบบนุ่มนวล
+    function fadeAudioVolume(targetVol, durationMs, callback) {
+      if (fadeInterval) clearInterval(fadeInterval);
+      
+      const startVol = audioEl.volume;
+      const diff = targetVol - startVol;
+      if (Math.abs(diff) < 0.01 || durationMs <= 0) {
+        audioEl.volume = targetVol;
+        if (callback) callback();
+        return;
+      }
+
+      const stepMs = 25;
+      const totalSteps = Math.max(1, Math.floor(durationMs / stepMs));
+      let stepCount = 0;
+
+      fadeInterval = setInterval(() => {
+        stepCount++;
+        const nextVol = startVol + (diff * (stepCount / totalSteps));
+        audioEl.volume = Math.max(0, Math.min(1, nextVol));
+
+        if (stepCount >= totalSteps) {
+          clearInterval(fadeInterval);
+          fadeInterval = null;
+          audioEl.volume = targetVol;
+          if (callback) callback();
+        }
+      }, stepMs);
+    }
+
+    // โหลดเพลงเข้า Audio Element
+    function loadTrack(group, index, autoPlay = false, useFadeIn = false) {
+      const list = playlists[group];
+      if (!list || !list[index]) return;
+
+      currentGroup = group;
+      currentTrackIndex = index;
+      const track = list[index];
+
+      trackTitleEl.textContent = track.title;
+      trackArtistEl.textContent = track.artist;
+      seekSlider.value = 0;
+      timeCurrentEl.textContent = '0:00';
+      timeDurationEl.textContent = '0:00';
+      updateSkipButtonsStyle();
+
+      audioEl.src = track.src;
+      audioEl.load();
+
+      if (autoPlay) {
+        audioEl.volume = useFadeIn ? 0 : TARGET_VOLUME;
+        const playPromise = audioEl.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            updatePlayerUIState(true);
+            if (useFadeIn) {
+              fadeAudioVolume(TARGET_VOLUME, 900);
+            }
+          }).catch(() => {
+            // เบราว์เซอร์บล็อก Autoplay จนกว่าจะมีการคลิกครั้งแรก
+            updatePlayerUIState(false);
+          });
+        }
+      } else {
+        updatePlayerUIState(false);
+      }
+    }
+
+    // สลับเพลย์ลิสต์ข้ามหมวด (เช่น Home <-> RUOK) พร้อม Fade Out เพลงเก่า -> Fade In เพลงใหม่
+    function switchPlaylistGroup(targetGroup) {
+      if (currentGroup === targetGroup) return;
+
+      const wasPlaying = !audioEl.paused || userHasInteracted;
+
+      if (!audioEl.paused && audioEl.volume > 0.02) {
+        // ค่อยๆ เบาเสียงเพลงเก่าจนดับ (700ms) แล้วค่อยโหลดและเพิ่มเสียงเพลงใหม่ (900ms)
+        fadeAudioVolume(0, 700, () => {
+          audioEl.pause();
+          loadTrack(targetGroup, 0, wasPlaying, true);
+        });
+      } else {
+        loadTrack(targetGroup, 0, wasPlaying, true);
+      }
+    }
+
+    function togglePlayPause() {
+      userHasInteracted = true;
+      if (audioEl.paused) {
+        audioEl.volume = 0;
+        audioEl.play().then(() => {
+          updatePlayerUIState(true);
+          fadeAudioVolume(TARGET_VOLUME, 500);
+        });
+      } else {
+        fadeAudioVolume(0, 450, () => {
+          audioEl.pause();
+          updatePlayerUIState(false);
+        });
+      }
+    }
+
+    function nextTrack() {
+      const list = playlists[currentGroup];
+      // ถ้าหน้าแรกมีเพลงเดียว กดข้ามให้ไม่มีอะไรเกิดขึ้น
+      if (list.length <= 1) return;
+
+      userHasInteracted = true;
+      const nextIdx = (currentTrackIndex + 1) % list.length;
+      loadTrack(currentGroup, nextIdx, true, false);
+    }
+
+    function prevTrack() {
+      const list = playlists[currentGroup];
+      // ถ้าหน้าแรกมีเพลงเดียว กดย้อนกลับให้ไม่มีอะไรเกิดขึ้น
+      if (list.length <= 1) return;
+
+      userHasInteracted = true;
+      const prevIdx = (currentTrackIndex - 1 + list.length) % list.length;
+      loadTrack(currentGroup, prevIdx, true, false);
+    }
+
+    // อัปเดตแถบเลื่อนเวลา (Seek Bar)
+    audioEl.addEventListener('loadedmetadata', () => {
+      seekSlider.max = audioEl.duration || 100;
+      timeDurationEl.textContent = formatTime(audioEl.duration);
+    });
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (!isSeeking && audioEl.duration) {
+        seekSlider.value = audioEl.currentTime;
+        timeCurrentEl.textContent = formatTime(audioEl.currentTime);
+      }
+    });
+
+    seekSlider.addEventListener('input', () => {
+      isSeeking = true;
+      timeCurrentEl.textContent = formatTime(seekSlider.value);
+    });
+
+    seekSlider.addEventListener('change', () => {
+      audioEl.currentTime = seekSlider.value;
+      isSeeking = false;
+    });
+
+    // เมื่อเพลงจบ
+    audioEl.addEventListener('ended', () => {
+      const list = playlists[currentGroup];
+      if (list.length <= 1) {
+        // หน้าแรกมี 1 เพลง: วนเล่นเพลงเดิมต่อแบบนุ่มนวล
+        audioEl.currentTime = 0;
+        audioEl.play();
+      } else {
+        // หมวด RUOK: เล่นเพลงถัดไปอัตโนมัติ
+        nextTrack();
+      }
+    });
+
+    // เริ่มเล่นเพลงอัตโนมัติทันทีที่ผู้ใช้คลิกครั้งแรกบนหน้าเว็บ (แก้ข้อจำกัด Autoplay ของเบราว์เซอร์)
+    function handleFirstInteraction(e) {
+      if (userHasInteracted) return;
+      if (e.target.closest('#music-player-widget')) return;
+
+      userHasInteracted = true;
+      if (audioEl.paused) {
+        audioEl.volume = 0;
+        audioEl.play().then(() => {
+          updatePlayerUIState(true);
+          fadeAudioVolume(TARGET_VOLUME, 1000);
+        }).catch(() => {});
+      }
+      document.removeEventListener('click', handleFirstInteraction);
+    }
+    document.addEventListener('click', handleFirstInteraction);
+
+    // ==========================================
+    // 3. NAVIGATION & MODAL
+    // ==========================================
     function toggleRuokMenu(e) {
       e.stopPropagation();
       const wrapper = document.getElementById('ruok-dropdown-wrapper');
@@ -719,7 +1112,6 @@
       if (wrapper) wrapper.classList.remove('open');
     });
 
-    // Copy DPI & Show Toast
     let toastTimer;
     function copyDPI(user, dpi) {
       navigator.clipboard.writeText(dpi).then(() => {
@@ -735,7 +1127,6 @@
       });
     }
 
-    // Lightbox Modal Functions
     function openModal(user, imgSrc, badgeText) {
       const modal = document.getElementById('image-modal');
       document.getElementById('modal-user').textContent = user;
@@ -763,7 +1154,6 @@
       if (e.key === 'Escape') closeModal();
     });
 
-    // สลับหน้าหลัก (Home / Setting / RUOK Subtabs / About)
     function switchTab(tabName) {
       const sections = document.querySelectorAll('.page-section');
       sections.forEach(sec => sec.classList.remove('active'));
@@ -771,23 +1161,29 @@
       const buttons = document.querySelectorAll('.nav-btn');
       buttons.forEach(btn => btn.classList.remove('active'));
 
-      // รีเซ็ตสถานะไฮไลต์ของ subtab
       document.getElementById('subtab-msi').classList.remove('bg-white/10', 'text-white');
       document.getElementById('subtab-bluestack').classList.remove('bg-white/10', 'text-white');
 
       const targetSection = document.getElementById('page-' + tabName);
       if (targetSection) targetSection.classList.add('active');
 
-      if (tabName === 'ruok-msi' || tabName === 'ruok-bluestack') {
+      const isRuokPage = (tabName === 'ruok-msi' || tabName === 'ruok-bluestack');
+
+      if (isRuokPage) {
         document.getElementById('tab-ruok').classList.add('active');
         const subId = tabName === 'ruok-msi' ? 'subtab-msi' : 'subtab-bluestack';
         document.getElementById(subId).classList.add('bg-white/10', 'text-white');
+        
+        // สลับเป็นเพลย์ลิสต์ RUOK (ค่อยๆ เฟดเพลงเก่าดับ -> ค่อยๆ เร่งเพลง RUOK ขึ้น)
+        switchPlaylistGroup('ruok');
       } else {
         const targetBtn = document.getElementById('tab-' + tabName);
         if (targetBtn) targetBtn.classList.add('active');
+        
+        // สลับกลับเป็นเพลย์ลิสต์หน้าแรก (THE NIGHTS - AVICII)
+        switchPlaylistGroup('default');
       }
 
-      // ปิด dropdown หลังเลือก
       const wrapper = document.getElementById('ruok-dropdown-wrapper');
       if (wrapper) wrapper.classList.remove('open');
 
@@ -799,7 +1195,11 @@
 
       const hash = window.location.hash.replace('#', '');
       if (['home', 'setting', 'ruok-msi', 'ruok-bluestack', 'about'].includes(hash)) {
+        const startGroup = (hash === 'ruok-msi' || hash === 'ruok-bluestack') ? 'ruok' : 'default';
+        loadTrack(startGroup, 0, true, true);
         switchTab(hash);
+      } else {
+        loadTrack('default', 0, true, true);
       }
     });
   </script>
