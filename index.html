@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Codystar:wght@400&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Codystar:wght@400&family=JetBrains+Mono:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
   <style>
     body {
       background-color: #050505;
@@ -31,9 +31,61 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
+    /* ================= BACKGROUND SQUARE GRID (ไล่สีดำ -> เทา -> ดำ ทุกหน้า) ================= */
+    .bg-grid-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #050505;
+    }
+
+    .bg-grid-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(95, 95, 95, 0.11) 0%, rgba(32, 32, 32, 0.05) 45%, rgba(5, 5, 5, 0.96) 85%);
+    }
+
+    .bg-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+      background-size: 40px 40px;
+      -webkit-mask-image: radial-gradient(ellipse 76% 70% at 50% 50%, rgba(0, 0, 0, 0.95) 12%, rgba(0, 0, 0, 0.35) 58%, transparent 100%);
+      mask-image: radial-gradient(ellipse 76% 70% at 50% 50%, rgba(0, 0, 0, 0.95) 12%, rgba(0, 0, 0, 0.35) 58%, transparent 100%);
+    }
+
+    /* ================= AMBIENT RGB UNDERGLOW (ไฟสายรุ้งใต้ Note และ Countdown) ================= */
+    @keyframes rgbShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .rgb-underglow-bar {
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff3b3b, #ff9f1c, #ffe600, #2ec4b6, #3a86ff, #8338ec, #ff006e, #ff3b3b);
+      background-size: 300% 300%;
+      animation: rgbShift 8s ease infinite;
+      opacity: 0.68;
+    }
+
+    .rgb-underglow-blur {
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff3b3b, #ff9f1c, #ffe600, #2ec4b6, #3a86ff, #8338ec, #ff006e, #ff3b3b);
+      background-size: 300% 300%;
+      animation: rgbShift 8s ease infinite;
+      filter: blur(12px);
+      opacity: 0.3;
+    }
+
     /* Post-it Dark Minimal Style */
     .postit-note {
-      background-color: #141414;
+      background-color: #131313;
       background-image: repeating-linear-gradient(
         transparent,
         transparent 31px,
@@ -41,12 +93,12 @@
         rgba(255, 255, 255, 0.035) 32px
       );
       border: 1px solid #262626;
-      box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.9), 0 0 1px 1px rgba(255, 255, 255, 0.03);
+      box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.92), 0 0 1px 1px rgba(255, 255, 255, 0.03);
       transform: rotate(-1.5deg);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
     }
 
-    .postit-note:hover {
+    .postit-wrapper:hover .postit-note {
       transform: rotate(0deg) translateY(-3px);
       border-color: #3a3a3a;
     }
@@ -72,7 +124,7 @@
 
     /* Setting Card Advanced Style */
     .setting-card {
-      background: linear-gradient(180deg, #111111 0%, #0a0a0a 100%);
+      background: linear-gradient(180deg, rgba(18, 18, 18, 0.94) 0%, rgba(10, 10, 10, 0.96) 100%);
       border: 1px solid rgba(255, 255, 255, 0.07);
       box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.85);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
@@ -84,7 +136,7 @@
       box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.95), 0 0 25px rgba(255, 255, 255, 0.03);
     }
 
-    /* แอนิเมชันโลโก้เอียง 20 องศา สลับ -20 องศา แบบสับทันที (ไม่สมูท) */
+    /* แอนิเมชันโลโก้เอียง 20 องศา สลับ -20 องศา แบบแล็กๆ สับทันที (ไม่สมูท) */
     @keyframes snappyTilt {
       0%, 49.9% {
         transform: rotate(20deg);
@@ -95,18 +147,25 @@
     }
 
     .logo-snap-tilt {
-      animation: snappyTilt 1.1s steps(1, end) infinite;
+      animation: snappyTilt 1.05s steps(1, end) infinite;
       transform-origin: center center;
     }
 
-    /* RUOK Showcase Card */
+    /* RUOK & Chrismas Showcase Card */
     .ruok-showcase-card {
-      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.05) 0%, #0c0c0c 65%);
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.05) 0%, rgba(11, 11, 11, 0.94) 68%);
       border: 1px solid rgba(255, 255, 255, 0.09);
       box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.95);
     }
 
-    /* ปุ่ม Download Advanced */
+    /* Countdown Unit Box */
+    .countdown-box {
+      background: linear-gradient(180deg, rgba(22, 22, 22, 0.92) 0%, rgba(11, 11, 11, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 25px -10px rgba(0, 0, 0, 0.9);
+    }
+
+    /* ปุ่ม Download */
     .btn-download {
       background: #ffffff;
       color: #050505;
@@ -259,10 +318,16 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#050505] text-[#e5e5e5] selection:bg-white/20 selection:text-white pb-24 sm:pb-16">
+<body class="min-h-screen flex flex-col bg-[#050505] text-[#e5e5e5] selection:bg-white/20 selection:text-white pb-24 sm:pb-16 relative">
+
+  <!-- ================= GLOBAL SQUARE GRID BACKGROUND (ทุกหน้า) ================= -->
+  <div class="bg-grid-wrapper" aria-hidden="true">
+    <div class="bg-grid-glow"></div>
+    <div class="bg-grid-pattern"></div>
+  </div>
 
   <!-- Top Navigation Bar (Slim & Centered Tabs) -->
-  <header class="w-full border-b border-white/[0.05] bg-[#050505]/90 backdrop-blur-md sticky top-0 z-40">
+  <header class="w-full border-b border-white/[0.06] bg-[#050505]/85 backdrop-blur-md sticky top-0 z-40">
     <nav class="max-w-7xl mx-auto px-4 sm:px-8 h-12 sm:h-14 grid grid-cols-2 md:grid-cols-3 items-center">
       
       <!-- Left: Logo + ALWAYSHAPPY -->
@@ -277,8 +342,8 @@
         </span>
       </a>
 
-      <!-- Center: Tabs (Home, Setting, RUOK [Msi / BlueStack], About) -->
-      <div class="flex items-center gap-4 sm:gap-7 justify-self-end md:justify-self-center">
+      <!-- Center: Tabs (Home, Setting, RUOK, Chrismas, About) -->
+      <div class="flex items-center gap-3.5 sm:gap-6 justify-self-end md:justify-self-center">
         <button 
           id="tab-home" 
           onclick="switchTab('home')" 
@@ -326,6 +391,22 @@
           </div>
         </div>
 
+        <!-- Chrismas Tab (ตัว C สวมหมวกคริสต์มาสเอียงซ้ายนิดๆ) -->
+        <button 
+          id="tab-chrismas" 
+          onclick="switchTab('chrismas')" 
+          class="nav-btn font-nav text-base sm:text-lg text-[#9a9a9a] cursor-pointer focus:outline-none inline-flex items-center">
+          <span class="relative inline-block">
+            <!-- หมวกซานต้าเอียงซ้ายบนตัว C -->
+            <svg class="w-4 h-4 -top-2.5 -left-2 absolute pointer-events-none -rotate-[24deg] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" viewBox="0 0 32 32" fill="none">
+              <path d="M25 22C24 12 17 6 8 8C11 11 12 16 11 22H25Z" fill="#dc2626"/>
+              <circle cx="7" cy="8.5" r="2.8" fill="#ffffff"/>
+              <rect x="9.5" y="20.5" width="17" height="4" rx="2" fill="#f5f5f5"/>
+            </svg>
+            <span>C</span>
+          </span><span>hrismas</span>
+        </button>
+
         <button 
           id="tab-about" 
           onclick="switchTab('about')" 
@@ -341,47 +422,58 @@
   </header>
 
   <!-- Main Content Area -->
-  <main class="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-10 py-8 sm:py-10 flex flex-col">
+  <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-5 sm:px-10 py-8 sm:py-10 flex flex-col">
     
     <!-- ================= HOME PAGE ================= -->
     <section id="page-home" class="page-section active w-full my-auto">
       <div class="flex items-center justify-center min-h-[66vh]">
         
-        <!-- Post-it Container -->
-        <div class="relative w-full max-w-[360px] sm:max-w-[400px] postit-note rounded-sm px-7 pt-8 pb-10">
+        <!-- Post-it + RGB Underglow Wrapper -->
+        <div class="postit-wrapper relative w-full max-w-[360px] sm:max-w-[400px] flex flex-col items-center">
           
-          <!-- เทปใสติดด้านบน -->
-          <div class="postit-tape absolute -top-3.5 left-1/2 -translate-x-1/2 w-24 h-7 pointer-events-none"></div>
+          <!-- Post-it Container -->
+          <div class="relative w-full postit-note rounded-sm px-7 pt-8 pb-10 z-10">
+            
+            <!-- เทปใสติดด้านบน -->
+            <div class="postit-tape absolute -top-3.5 left-1/2 -translate-x-1/2 w-24 h-7 pointer-events-none"></div>
 
-          <!-- Header: Profile Image + From E??? -->
-          <div class="flex items-center gap-3.5 pb-4 mb-5 border-b border-white/[0.08]">
-            <div class="relative shrink-0">
-              <img 
-                src="https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/refs/heads/main/E%3F%3F%3FPF.png" 
-                alt="E??? Profile" 
-                class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-white/15 bg-[#1f1f1f]"
-              >
+            <!-- Header: Profile Image + From E??? -->
+            <div class="flex items-center gap-3.5 pb-4 mb-5 border-b border-white/[0.08]">
+              <div class="relative shrink-0">
+                <img 
+                  src="https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/refs/heads/main/E%3F%3F%3FPF.png" 
+                  alt="E??? Profile" 
+                  class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-white/15 bg-[#1f1f1f]"
+                >
+              </div>
+              <div>
+                <h2 class="font-nav text-xl sm:text-2xl text-white tracking-wide leading-none">
+                  From E???
+                </h2>
+                <span class="font-brand text-[10px] text-[#666666] tracking-[0.18em] uppercase mt-1 block">
+                  NOTE #01
+                </span>
+              </div>
             </div>
-            <div>
-              <h2 class="font-nav text-xl sm:text-2xl text-white tracking-wide leading-none">
-                From E???
-              </h2>
-              <span class="font-brand text-[10px] text-[#666666] tracking-[0.18em] uppercase mt-1 block">
-                NOTE #01
-              </span>
+
+            <!-- Body Quote -->
+            <div class="font-nav text-[22px] sm:text-[24px] leading-[32px] text-[#ece7dc] tracking-wide">
+              <p class="mb-0">
+                "One day, you'll leave this world behind<br>
+                So live a life you will remember"
+              </p>
             </div>
+
+            <!-- มุมกระดาษพับ -->
+            <div class="postit-fold"></div>
           </div>
 
-          <!-- Body Quote -->
-          <div class="font-nav text-[22px] sm:text-[24px] leading-[32px] text-[#ece7dc] tracking-wide">
-            <p class="mb-0">
-              "One day, you'll leave this world behind<br>
-              So live a life you will remember"
-            </p>
+          <!-- ไฟ RGB สายรุ้ง Gradient ใต้ Note (แนวไฟตกแต่งล่างจอคอม) -->
+          <div class="w-[86%] mt-3 relative flex flex-col items-center pointer-events-none">
+            <div class="rgb-underglow-bar w-full"></div>
+            <div class="rgb-underglow-blur w-[94%] -mt-1.5"></div>
           </div>
 
-          <!-- มุมกระดาษพับ -->
-          <div class="postit-fold"></div>
         </div>
 
       </div>
@@ -403,7 +495,7 @@
         <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full max-w-xl justify-center">
           
           <!-- Segmented OS Switch -->
-          <div class="inline-flex p-1 rounded-full bg-[#111111] border border-white/[0.08]">
+          <div class="inline-flex p-1 rounded-full bg-[#111111]/90 border border-white/[0.08]">
             <button 
               id="btn-os-android" 
               onclick="switchOS('android')" 
@@ -433,7 +525,7 @@
               type="text" 
               oninput="filterSettings(this.value)"
               placeholder="Search user..." 
-              class="w-full bg-[#111111] border border-white/[0.08] focus:border-white/30 rounded-full pl-9 pr-4 py-1.5 font-nav text-base text-white placeholder-[#555555] focus:outline-none transition-colors"
+              class="w-full bg-[#111111]/90 border border-white/[0.08] focus:border-white/30 rounded-full pl-9 pr-4 py-1.5 font-nav text-base text-white placeholder-[#555555] focus:outline-none transition-colors"
             >
             <svg class="w-4 h-4 text-[#555555] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -455,7 +547,7 @@
 
       <!-- iOS SETTINGS PANEL (SOON) -->
       <div id="os-panel-ios" class="hidden w-full">
-        <div class="flex flex-col items-center justify-center min-h-[42vh] border border-dashed border-white/[0.07] rounded-xl bg-[#0a0a0a]/60">
+        <div class="flex flex-col items-center justify-center min-h-[42vh] border border-dashed border-white/[0.08] rounded-xl bg-[#0a0a0a]/75 backdrop-blur-sm">
           <span class="font-brand text-2xl sm:text-3xl text-[#666666] tracking-[0.28em] uppercase select-none animate-pulse mb-2">
             SOON
           </span>
@@ -575,6 +667,95 @@
       </div>
     </section>
 
+    <!-- ================= CHRISMAS EVENT PAGE ================= -->
+    <section id="page-chrismas" class="page-section w-full my-auto">
+      <div class="flex items-center justify-center min-h-[68vh]">
+        
+        <div class="w-full max-w-xl flex flex-col items-center">
+          
+          <!-- Main Event Card -->
+          <div class="ruok-showcase-card w-full rounded-2xl px-6 py-9 sm:px-10 sm:py-11 flex flex-col items-center text-center relative overflow-hidden">
+            
+            <!-- Snappy Tilting RUOK Xmas Logo (+20deg <-> -20deg แบบแล็กๆ สไตล์เดิม) -->
+            <div class="mb-6 pt-1">
+              <img 
+                src="https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/refs/heads/main/Chrismas-Event/Ruok-Xmas.png" 
+                alt="RUOK Xmas Logo" 
+                class="logo-snap-tilt w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_0_24px_rgba(255,255,255,0.22)]"
+              >
+            </div>
+
+            <!-- Event Header -->
+            <span class="font-mono-tech text-[10px] sm:text-[11px] text-[#777777] tracking-[0.26em] uppercase mb-1.5">
+              BANGKOK TIMEZONE • UTC+7
+            </span>
+            <h1 id="newyear-heading" class="font-brand text-xl sm:text-2xl md:text-3xl text-white tracking-[0.15em] uppercase mb-7">
+              NEW YEAR COUNTDOWN
+            </h1>
+
+            <!-- Countdown Grid (Days : Hours : Minutes : Seconds) -->
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-4 w-full max-w-md mb-5">
+              
+              <!-- Days -->
+              <div class="countdown-box rounded-xl py-3.5 px-2 flex flex-col items-center justify-center">
+                <span id="cd-days" class="font-mono-tech text-2xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">
+                  00
+                </span>
+                <span class="font-brand text-[9px] sm:text-[10px] text-[#666666] tracking-[0.18em] uppercase mt-1.5">
+                  DAYS
+                </span>
+              </div>
+
+              <!-- Hours -->
+              <div class="countdown-box rounded-xl py-3.5 px-2 flex flex-col items-center justify-center">
+                <span id="cd-hours" class="font-mono-tech text-2xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">
+                  00
+                </span>
+                <span class="font-brand text-[9px] sm:text-[10px] text-[#666666] tracking-[0.18em] uppercase mt-1.5">
+                  HOURS
+                </span>
+              </div>
+
+              <!-- Minutes -->
+              <div class="countdown-box rounded-xl py-3.5 px-2 flex flex-col items-center justify-center">
+                <span id="cd-mins" class="font-mono-tech text-2xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">
+                  00
+                </span>
+                <span class="font-brand text-[9px] sm:text-[10px] text-[#666666] tracking-[0.18em] uppercase mt-1.5">
+                  MINS
+                </span>
+              </div>
+
+              <!-- Seconds -->
+              <div class="countdown-box rounded-xl py-3.5 px-2 flex flex-col items-center justify-center">
+                <span id="cd-secs" class="font-mono-tech text-2xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">
+                  00
+                </span>
+                <span class="font-brand text-[9px] sm:text-[10px] text-[#666666] tracking-[0.18em] uppercase mt-1.5">
+                  SECS
+                </span>
+              </div>
+
+            </div>
+
+            <!-- Live Bangkok Clock Sub-label -->
+            <p id="bkk-live-time" class="font-nav text-base sm:text-lg text-[#7a7a7a] tracking-wide">
+              Bangkok Time • 00:00:00
+            </p>
+
+          </div>
+
+          <!-- ไฟ Ambient ใต้ตัวนับถอยหลังเวลา -->
+          <div class="w-[82%] mt-3 relative flex flex-col items-center pointer-events-none">
+            <div class="rgb-underglow-bar w-full"></div>
+            <div class="rgb-underglow-blur w-[94%] -mt-1.5"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
     <!-- ================= ABOUT PAGE ================= -->
     <section id="page-about" class="page-section w-full my-auto">
       <div class="flex items-center justify-center min-h-[68vh]">
@@ -604,10 +785,10 @@
         <!-- Title & Artist -->
         <div class="min-w-0 flex-1">
           <p id="track-title" class="font-nav text-base sm:text-[17px] text-white leading-tight truncate">
-            THE NIGHTS
+            Mood
           </p>
           <p id="track-artist" class="font-mono-tech text-[10px] text-[#777777] tracking-wider uppercase truncate mt-0.5">
-            AVICII
+            24kGoldn
           </p>
         </div>
       </div>
@@ -841,39 +1022,30 @@
     }
 
     // ==========================================
-    // 2. MUSIC PLAYER & CROSS-FADE ENGINE
+    // 2. UNIFIED MUSIC PLAYER (ALL PAGES, NO FADE)
     // ==========================================
-    const playlists = {
-      default: [
-        {
-          title: 'THE NIGHTS',
-          artist: 'AVICII',
-          src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/AVICII%20-%20THE%20NIGHTS%20REMIX%20-%20Renascero.mp3'
-        }
-      ],
-      ruok: [
-        {
-          title: 'Mood',
-          artist: '24kGoldn',
-          src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/24kGoldn%20-%20Mood%20(Official%20Video)%20ft.%20iann%20dior%20-%2024KGoldnVEVO.mp3'
-        },
-        {
-          title: 'So Long',
-          artist: 'Killval',
-          src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/Killval%20-%20So%20Long%20(Official%20Music%20Video)%20-%20KILLVAL.mp3'
-        },
-        {
-          title: 'Spotlight',
-          artist: 'Tavenchi',
-          src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/Tavenchi%20-%20Spotlight%20-%20Tavenchi.mp3'
-        },
-        {
-          title: 'Leave Me Alone',
-          artist: 'Thekidszn',
-          src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/Thekidszn%20-%20Leave%20Me%20Alone%20(Lyrics)%20-%20SauceOnly.mp3'
-        }
-      ]
-    };
+    const unifiedPlaylist = [
+      {
+        title: 'Mood',
+        artist: '24kGoldn',
+        src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/24kGoldn%20-%20Mood%20(Official%20Video)%20ft.%20iann%20dior%20-%2024KGoldnVEVO.mp3'
+      },
+      {
+        title: 'So Long',
+        artist: 'Killval',
+        src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/Killval%20-%20So%20Long%20(Official%20Music%20Video)%20-%20KILLVAL.mp3'
+      },
+      {
+        title: 'Spotlight',
+        artist: 'Tavenchi',
+        src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/Tavenchi%20-%20Spotlight%20-%20Tavenchi.mp3'
+      },
+      {
+        title: 'Leave Me Alone',
+        artist: 'Thekidszn',
+        src: 'https://raw.githubusercontent.com/memspopcat9472/Alwayshappy/main/OG%20SONG/Thekidszn%20-%20Leave%20Me%20Alone%20(Lyrics)%20-%20SauceOnly.mp3'
+      }
+    ];
 
     const audioEl = document.getElementById('bg-audio');
     const seekSlider = document.getElementById('seek-slider');
@@ -885,12 +1057,10 @@
     const iconPause = document.getElementById('icon-pause');
     const eqIndicator = document.getElementById('eq-indicator');
 
-    let currentGroup = 'default';
     let currentTrackIndex = 0;
     let isSeeking = false;
-    let fadeInterval = null;
     let userHasInteracted = false;
-    const TARGET_VOLUME = 0.75; // ระดับเสียงปกติ
+    audioEl.volume = 0.75;
 
     function formatTime(sec) {
       if (isNaN(sec) || !isFinite(sec)) return '0:00';
@@ -911,79 +1081,27 @@
       }
     }
 
-    function updateSkipButtonsStyle() {
-      const list = playlists[currentGroup];
-      const prevBtn = document.getElementById('btn-prev-track');
-      const nextBtn = document.getElementById('btn-next-track');
-      if (list.length <= 1) {
-        prevBtn.classList.add('opacity-30');
-        nextBtn.classList.add('opacity-30');
-      } else {
-        prevBtn.classList.remove('opacity-30');
-        nextBtn.classList.remove('opacity-30');
-      }
-    }
+    function loadTrack(index, autoPlay = false) {
+      if (!unifiedPlaylist[index]) return;
 
-    // ฟังก์ชันค่อยๆ เฟดเสียงขึ้นหรือลงแบบนุ่มนวล
-    function fadeAudioVolume(targetVol, durationMs, callback) {
-      if (fadeInterval) clearInterval(fadeInterval);
-      
-      const startVol = audioEl.volume;
-      const diff = targetVol - startVol;
-      if (Math.abs(diff) < 0.01 || durationMs <= 0) {
-        audioEl.volume = targetVol;
-        if (callback) callback();
-        return;
-      }
-
-      const stepMs = 25;
-      const totalSteps = Math.max(1, Math.floor(durationMs / stepMs));
-      let stepCount = 0;
-
-      fadeInterval = setInterval(() => {
-        stepCount++;
-        const nextVol = startVol + (diff * (stepCount / totalSteps));
-        audioEl.volume = Math.max(0, Math.min(1, nextVol));
-
-        if (stepCount >= totalSteps) {
-          clearInterval(fadeInterval);
-          fadeInterval = null;
-          audioEl.volume = targetVol;
-          if (callback) callback();
-        }
-      }, stepMs);
-    }
-
-    // โหลดเพลงเข้า Audio Element
-    function loadTrack(group, index, autoPlay = false, useFadeIn = false) {
-      const list = playlists[group];
-      if (!list || !list[index]) return;
-
-      currentGroup = group;
       currentTrackIndex = index;
-      const track = list[index];
+      const track = unifiedPlaylist[index];
 
       trackTitleEl.textContent = track.title;
       trackArtistEl.textContent = track.artist;
       seekSlider.value = 0;
       timeCurrentEl.textContent = '0:00';
       timeDurationEl.textContent = '0:00';
-      updateSkipButtonsStyle();
 
       audioEl.src = track.src;
       audioEl.load();
 
       if (autoPlay) {
-        audioEl.volume = useFadeIn ? 0 : TARGET_VOLUME;
         const playPromise = audioEl.play();
         if (playPromise !== undefined) {
           playPromise.then(() => {
             updatePlayerUIState(true);
-            if (useFadeIn) {
-              fadeAudioVolume(TARGET_VOLUME, 900);
-            }
           }).catch(() => {
-            // เบราว์เซอร์บล็อก Autoplay จนกว่าจะมีการคลิกครั้งแรก
             updatePlayerUIState(false);
           });
         }
@@ -992,60 +1110,30 @@
       }
     }
 
-    // สลับเพลย์ลิสต์ข้ามหมวด (เช่น Home <-> RUOK) พร้อม Fade Out เพลงเก่า -> Fade In เพลงใหม่
-    function switchPlaylistGroup(targetGroup) {
-      if (currentGroup === targetGroup) return;
-
-      const wasPlaying = !audioEl.paused || userHasInteracted;
-
-      if (!audioEl.paused && audioEl.volume > 0.02) {
-        // ค่อยๆ เบาเสียงเพลงเก่าจนดับ (700ms) แล้วค่อยโหลดและเพิ่มเสียงเพลงใหม่ (900ms)
-        fadeAudioVolume(0, 700, () => {
-          audioEl.pause();
-          loadTrack(targetGroup, 0, wasPlaying, true);
-        });
-      } else {
-        loadTrack(targetGroup, 0, wasPlaying, true);
-      }
-    }
-
     function togglePlayPause() {
       userHasInteracted = true;
       if (audioEl.paused) {
-        audioEl.volume = 0;
         audioEl.play().then(() => {
           updatePlayerUIState(true);
-          fadeAudioVolume(TARGET_VOLUME, 500);
         });
       } else {
-        fadeAudioVolume(0, 450, () => {
-          audioEl.pause();
-          updatePlayerUIState(false);
-        });
+        audioEl.pause();
+        updatePlayerUIState(false);
       }
     }
 
     function nextTrack() {
-      const list = playlists[currentGroup];
-      // ถ้าหน้าแรกมีเพลงเดียว กดข้ามให้ไม่มีอะไรเกิดขึ้น
-      if (list.length <= 1) return;
-
       userHasInteracted = true;
-      const nextIdx = (currentTrackIndex + 1) % list.length;
-      loadTrack(currentGroup, nextIdx, true, false);
+      const nextIdx = (currentTrackIndex + 1) % unifiedPlaylist.length;
+      loadTrack(nextIdx, true);
     }
 
     function prevTrack() {
-      const list = playlists[currentGroup];
-      // ถ้าหน้าแรกมีเพลงเดียว กดย้อนกลับให้ไม่มีอะไรเกิดขึ้น
-      if (list.length <= 1) return;
-
       userHasInteracted = true;
-      const prevIdx = (currentTrackIndex - 1 + list.length) % list.length;
-      loadTrack(currentGroup, prevIdx, true, false);
+      const prevIdx = (currentTrackIndex - 1 + unifiedPlaylist.length) % unifiedPlaylist.length;
+      loadTrack(prevIdx, true);
     }
 
-    // อัปเดตแถบเลื่อนเวลา (Seek Bar)
     audioEl.addEventListener('loadedmetadata', () => {
       seekSlider.max = audioEl.duration || 100;
       timeDurationEl.textContent = formatTime(audioEl.duration);
@@ -1068,30 +1156,18 @@
       isSeeking = false;
     });
 
-    // เมื่อเพลงจบ
     audioEl.addEventListener('ended', () => {
-      const list = playlists[currentGroup];
-      if (list.length <= 1) {
-        // หน้าแรกมี 1 เพลง: วนเล่นเพลงเดิมต่อแบบนุ่มนวล
-        audioEl.currentTime = 0;
-        audioEl.play();
-      } else {
-        // หมวด RUOK: เล่นเพลงถัดไปอัตโนมัติ
-        nextTrack();
-      }
+      nextTrack();
     });
 
-    // เริ่มเล่นเพลงอัตโนมัติทันทีที่ผู้ใช้คลิกครั้งแรกบนหน้าเว็บ (แก้ข้อจำกัด Autoplay ของเบราว์เซอร์)
     function handleFirstInteraction(e) {
       if (userHasInteracted) return;
       if (e.target.closest('#music-player-widget')) return;
 
       userHasInteracted = true;
       if (audioEl.paused) {
-        audioEl.volume = 0;
         audioEl.play().then(() => {
           updatePlayerUIState(true);
-          fadeAudioVolume(TARGET_VOLUME, 1000);
         }).catch(() => {});
       }
       document.removeEventListener('click', handleFirstInteraction);
@@ -1099,7 +1175,52 @@
     document.addEventListener('click', handleFirstInteraction);
 
     // ==========================================
-    // 3. NAVIGATION & MODAL
+    // 3. BANGKOK NEW YEAR COUNTDOWN (UTC+7)
+    // ==========================================
+    function updateBangkokCountdown() {
+      const now = new Date();
+      // แปลงเวลาปัจจุบันเป็นเวลาประเทศไทย (Asia/Bangkok = UTC+7)
+      const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const bkkNow = new Date(utcMs + (7 * 3600000));
+
+      const currentYear = bkkNow.getFullYear();
+      const targetYear = currentYear + 1;
+      // เที่ยงคืนวันขึ้นปีใหม่ตามเวลาไทย (1 มกราคม เวลา 00:00:00)
+      const bkkNewYear = new Date(targetYear, 0, 1, 0, 0, 0);
+
+      const headingEl = document.getElementById('newyear-heading');
+      if (headingEl) {
+        headingEl.textContent = `NEW YEAR ${targetYear} COUNTDOWN`;
+      }
+
+      const diffMs = Math.max(0, bkkNewYear.getTime() - bkkNow.getTime());
+
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diffMs / (1000 * 60)) % 60);
+      const secs = Math.floor((diffMs / 1000) % 60);
+
+      const pad = (n) => String(n).padStart(2, '0');
+
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-mins');
+      const secsEl = document.getElementById('cd-secs');
+      const liveTimeEl = document.getElementById('bkk-live-time');
+
+      if (daysEl) daysEl.textContent = pad(days);
+      if (hoursEl) hoursEl.textContent = pad(hours);
+      if (minsEl) minsEl.textContent = pad(mins);
+      if (secsEl) secsEl.textContent = pad(secs);
+
+      if (liveTimeEl) {
+        const bkkClock = `${pad(bkkNow.getHours())}:${pad(bkkNow.getMinutes())}:${pad(bkkNow.getSeconds())}`;
+        liveTimeEl.textContent = `Bangkok Time • ${bkkClock}`;
+      }
+    }
+
+    // ==========================================
+    // 4. NAVIGATION & MODAL
     // ==========================================
     function toggleRuokMenu(e) {
       e.stopPropagation();
@@ -1173,15 +1294,9 @@
         document.getElementById('tab-ruok').classList.add('active');
         const subId = tabName === 'ruok-msi' ? 'subtab-msi' : 'subtab-bluestack';
         document.getElementById(subId).classList.add('bg-white/10', 'text-white');
-        
-        // สลับเป็นเพลย์ลิสต์ RUOK (ค่อยๆ เฟดเพลงเก่าดับ -> ค่อยๆ เร่งเพลง RUOK ขึ้น)
-        switchPlaylistGroup('ruok');
       } else {
         const targetBtn = document.getElementById('tab-' + tabName);
         if (targetBtn) targetBtn.classList.add('active');
-        
-        // สลับกลับเป็นเพลย์ลิสต์หน้าแรก (THE NIGHTS - AVICII)
-        switchPlaylistGroup('default');
       }
 
       const wrapper = document.getElementById('ruok-dropdown-wrapper');
@@ -1192,14 +1307,17 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       renderAndroidCards(androidSettings);
+      
+      // โหลดเพลงแรกเป็น Mood - 24kGoldn เสมอ และเล่นต่อเนื่องทุกหน้า
+      loadTrack(0, true);
+
+      // เริ่มตัวนับถอยหลังเวลาประเทศไทย
+      updateBangkokCountdown();
+      setInterval(updateBangkokCountdown, 1000);
 
       const hash = window.location.hash.replace('#', '');
-      if (['home', 'setting', 'ruok-msi', 'ruok-bluestack', 'about'].includes(hash)) {
-        const startGroup = (hash === 'ruok-msi' || hash === 'ruok-bluestack') ? 'ruok' : 'default';
-        loadTrack(startGroup, 0, true, true);
+      if (['home', 'setting', 'ruok-msi', 'ruok-bluestack', 'chrismas', 'about'].includes(hash)) {
         switchTab(hash);
-      } else {
-        loadTrack('default', 0, true, true);
       }
     });
   </script>
